@@ -1,6 +1,6 @@
 # five-hats
 
-Five product archetypes as Claude Code subagents, plus a dispatcher that tells you which one your product actually needs right now.
+Five product archetypes as agents, plus a dispatcher that tells you which one your product actually needs right now. Subagents for Claude Code, portable skills for Codex CLI, Cursor, Gemini CLI, and any harness on the Agent Skills standard.
 
 Roles are hats, not job titles. Same builder, different definition of done.
 
@@ -20,14 +20,27 @@ This repo turns each archetype into a Claude Code subagent with a distinct defin
 
 ## Install
 
-Copy the `.claude/` directory into any repo:
+**Any harness** (Claude Code, Codex CLI, Cursor, Gemini CLI, and the 30+ tools that support the [Agent Skills open standard](https://agentskills.io)):
+
+```bash
+npx skills add rmomberg/five-hats
+```
+
+**Claude Code, full subagent form** (recommended if you use Claude Code):
 
 ```bash
 git clone https://github.com/rmomberg/five-hats.git
 cp -r five-hats/.claude/ your-project/.claude/
 ```
 
-That's it. The agents are available in Claude Code immediately.
+## Two forms: subagents and skills
+
+The hats ship in two forms, and the difference matters:
+
+- **Subagents** (`.claude/agents/`, Claude Code only). Each hat is a worker you delegate to. It runs in its own context, does the work alone, and reports back. This is the richer form and matches the original framing: these are roles that own work.
+- **Skills** (`skills/`, every harness). Each hat is a mode your current session wears. Same definition of done, same canon, same forbidden moves, but the agent you are already talking to puts the hat on instead of handing the task off.
+
+If your harness supports both, prefer the subagent form for self-contained tasks and the skill form when the work needs your conversation's context. The skill form follows the Agent Skills open standard; the subagent form is tested in Claude Code.
 
 ## The five hats
 
